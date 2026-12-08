@@ -1,0 +1,70 @@
+Problem Statement: Customer & Product Order Portal
+
+Build a lightweight full-stack application that allows an admin to manage Products and Customers, and record Orders linking them together.
+
+1. Backend Requirements (Python)
+
+Use FastAPI, Flask, or Django REST Framework with a relational database (SQLite is fine for local setup).
+• Database Models:
+	• Customer: id, name (required), email (unique, required), phone
+	• Product: id, name (required), sku (unique, required), price (decimal > 0), stock_quantity (integer >= 0)
+	• Order (Bonus/Relational): id, customer_id, product_id, quantity, total_price, created_at
+• API Endpoints:
+	• GET /api/customers & POST /api/customers (List all customers; create a new customer)
+	• GET /api/products & POST /api/products (List all products with optional search query ?search=; create a product)
+	• PATCH /api/products/{id} (Update product price or stock quantity)
+	• POST /api/orders (Core business logic test):
+		• Accepts customer_id, product_id, and quantity.
+		• Validates that stock_quantity >= quantity. If not, return a 400 Bad Request with a clear error message.
+		• Deducts the ordered quantity from the product's stock_quantity and calculates total_price.
+	• GET /api/customers/{id}/orders (Fetch all orders placed by a specific customer)
+
+2. Frontend Requirements (React)
+
+Use React (with TypeScript or JavaScript) and standard state management/data fetching.
+• Product Catalog View:
+	• Display products in a table or card grid showing Name, SKU, Price, and Stock.
+	• Include a search bar (debounced or on-submit) to filter products by name/SKU.
+	• Highlight items that are out of stock (stock_quantity === 0).
+	• Add a form/modal to create a new product.
+• Customer Management View:
+	• Display a list of customers and a form to add a new customer.
+	• Clicking a customer opens a detail view/drawer showing their order history and total amount spent.
+• Quick Order Form:
+	• Select a Customer (dropdown), select a Product (dropdown), and enter Quantity.
+	• Display validation/API error messages cleanly (e.g., "Insufficient stock").
+	• Automatically refresh the product stock count and customer order list upon successful submission.
+
+Evaluation Rubric (What Interviewers Look For)
+
+
+Area	Key Signals
+Backend Architecture
+Clean separation of schemas/serializers, database models, and route handlers; proper HTTP status codes (201, 400, 404).
+
+Data Integrity	
+Atomic transaction handling when creating an order and decrementing stock; preventing negative inventory or duplicate emails/SKUs.
+
+React State & UX	
+Clean component hierarchy, proper handling of loading/error states, no stale UI after mutations, and controlled form inputs.
+
+Code Quality	
+Clear README.md with setup instructions, environment variable usage (CORS configured properly), and basic unit tests (pytest or React Testing Library).
+
+------------------------------------------------------------------------------------------------
+SQL setup
+
+backend setup
+install Library
+run app with sample api
+database connection
+models
+APIs
+run server
+
+
+frontend setup
+tailwind css install
+components
+routing
+one by one component binding with api and logic
